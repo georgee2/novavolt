@@ -24,9 +24,12 @@
     @endif
 
     {{-- Styles --}}
-    <!-- vite disabled for local testing -->
-    <x-tailwind-cdn />
-    <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.14.x/dist/cdn.min.js"></script>
+    @if(app()->environment('local'))
+        <x-tailwind-cdn />
+        <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.14.x/dist/cdn.min.js"></script>
+    @else
+        @vite(['resources/css/app.css', 'resources/js/app.js'])
+    @endif
 
     @stack('styles')
 </head>

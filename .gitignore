@@ -25,3 +25,10 @@ _ide_helper.php
 Homestead.json
 Homestead.yaml
 Thumbs.db
+
+# Local SQLite database file at root
+novavolt
+
+# Uploaded media files (use cloud storage in production)
+/storage/app/public/*
+!/storage/app/public/.gitignore
